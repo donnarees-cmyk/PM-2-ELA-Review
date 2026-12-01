@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grade 6 ELA PM2 Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF2FA; --surface:#FFFFFF; --ink:#1B1F2E; --muted:#56607E; --line:#D3DAEA;
+  --navy:#1F2A5C; --gold:#E8B23A; --gold-soft:#FBEFCF; --teal:#13877A;
+  --ok:#1F7F49; --ok-soft:#E2F4E9; --miss:#C8432F; --miss-soft:#FBE7E3; --sel:#DCE5FF;
+  --sans:"Lexend",system-ui,-apple-system,"Segoe UI",Verdana,sans-serif;
+  --serif:"Literata",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#121831; --surface:#1C2346; --ink:#EEF1FB; --muted:#A8B1D2; --line:#33406E;
+    --navy:#B9C7FF; --gold:#F2C14E; --gold-soft:#3B3420; --teal:#4CC4B3;
+    --ok:#5BD08D; --ok-soft:#173A2A; --miss:#FF8A78; --miss-soft:#45231F; --sel:#2C3A75;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.5;-webkit-text-size-adjust:100%}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:2px solid var(--line);padding:10px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--surface)}
+.logo{height:54px;width:auto;display:block}
+.brand h1{margin:0;font-size:1.15rem;font-weight:700;color:var(--navy);line-height:1.2}
+.brand p{margin:0;font-size:.85rem;color:var(--muted)}
+.locks{display:flex;gap:6px;margin-left:auto;align-items:center}
+.lock{width:34px;height:40px;display:block}
+.lock .body{fill:var(--surface);stroke:var(--navy);stroke-width:3}
+.lock .shackle{fill:none;stroke:var(--navy);stroke-width:3.5;stroke-linecap:round;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.lock .hole{fill:var(--navy)}
+.lock.open .body{fill:var(--gold);stroke:var(--gold)}
+.lock.open .shackle{stroke:var(--gold);transform:translateY(-6px) rotate(-18deg);transform-origin:30px 18px}
+.lock.open .hole{fill:var(--surface)}
+.keys{display:flex;align-items:center;gap:6px;font-weight:600;color:var(--navy);background:var(--gold-soft);border-radius:999px;padding:4px 12px 4px 8px}
+.keys svg{width:22px;height:22px}
+
+/* tabs for narrow screens */
+.tabs{display:none;gap:8px;padding:10px 18px 0}
+.tabs button{flex:1;border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:10px;font-weight:600}
+.tabs button[aria-pressed="true"]{border-color:var(--navy);background:var(--sel)}
+
+/* test layout */
+.wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;padding:18px;max-width:1400px;margin:0 auto}
+.panel{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:22px 26px}
+.passage{max-height:calc(100vh - 120px);overflow:auto;position:sticky;top:96px}
+.passage h2{font-size:1.35rem;margin:0 0 2px;color:var(--navy)}
+.genre{color:var(--muted);font-size:.9rem;margin:0 0 12px}
+.ptext{font-family:var(--serif);font-size:1.06rem;line-height:1.75;max-width:68ch}
+.ptext h3{font-family:var(--sans);font-size:1.02rem;margin:22px 0 4px;color:var(--navy)}
+.ptext p{margin:0 0 14px}
+.ptext.numbered{counter-reset:para}
+.ptext.numbered p.n{counter-increment:para;position:relative;padding-left:34px}
+.ptext.numbered p.n::before{content:counter(para);position:absolute;left:0;top:2px;font-family:var(--sans);font-size:.78rem;font-weight:600;color:var(--muted);border:1.5px solid var(--line);border-radius:50%;width:24px;height:24px;display:grid;place-items:center;line-height:1}
+.poem p{margin:0 0 18px;padding-left:6px}
+.pair{border-top:2px dashed var(--line);margin-top:22px;padding-top:6px}
+.listen{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--teal);color:var(--teal);background:transparent;border-radius:999px;padding:6px 14px;font-weight:600;font-size:.92rem}
+.listen svg{width:18px;height:18px}
+.listen.speaking{background:var(--teal);color:var(--surface)}
+
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.qnum{font-weight:700;font-size:1.05rem;color:var(--navy)}
+.std{font-size:.78rem;color:var(--muted);border:1.5px solid var(--line);border-radius:8px;padding:2px 8px}
+.prompt{font-size:1.08rem;font-weight:500;margin:10px 0 12px}
+.part{font-weight:700;color:var(--teal);margin:18px 0 0}
+.howto{font-size:.9rem;color:var(--muted);margin:-4px 0 10px}
+.choices{display:grid;gap:10px}
+.choice{display:flex;gap:12px;align-items:flex-start;text-align:left;border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:12px 14px;min-height:52px;transition:border-color .15s,background .15s}
+.choice .let{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--navy);display:grid;place-items:center;font-weight:700;font-size:.9rem;color:var(--navy)}
+.choice.ms .let{border-radius:8px}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--sel)}
+.choice[aria-pressed="true"] .let{background:var(--navy);color:var(--surface)}
+.choice:disabled{cursor:default}
+.choice.right{border-color:var(--ok);background:var(--ok-soft)}
+.choice.right .let{background:var(--ok);border-color:var(--ok);color:#fff}
+.choice.wrong{border-color:var(--miss);background:var(--miss-soft)}
+.choice.wrong .let{background:var(--miss);border-color:var(--miss);color:#fff}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.btn{border:none;border-radius:14px;padding:12px 22px;font-weight:700;background:var(--navy);color:var(--surface)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.gold{background:var(--gold);color:#1B1F2E}
+.btn.ghost{background:transparent;color:var(--navy);border:2px solid var(--line)}
+.feedback{margin-top:16px;border-radius:14px;padding:14px 16px;border:2px solid}
+.feedback.ok{border-color:var(--ok);background:var(--ok-soft)}
+.feedback.miss{border-color:var(--miss);background:var(--miss-soft)}
+.feedback strong{display:block;margin-bottom:4px}
+.map{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px;padding-top:16px;border-top:2px solid var(--line)}
+.map p{width:100%;margin:0 0 4px;font-size:.88rem;color:var(--muted)}
+.dot{width:36px;height:36px;border-radius:10px;border:2px solid var(--line);background:var(--surface);font-weight:600;font-size:.85rem}
+.dot.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.dot.miss{background:var(--miss);border-color:var(--miss);color:#fff}
+.dot.cur{outline:3px solid var(--gold);outline-offset:1px}
+.keypop{position:fixed;z-index:50;font-weight:700;color:var(--navy);background:var(--gold);border-radius:999px;padding:6px 14px;pointer-events:none;animation:pop 1.1s ease-out forwards}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,10px) scale(.8)}20%{opacity:1;transform:translate(-50%,0) scale(1.1)}100%{opacity:0;transform:translate(-50%,-50px) scale(1)}}
+
+/* start + results */
+.center{max-width:720px;margin:28px auto;padding:0 18px}
+.start h2,.results h2{color:var(--navy);font-size:1.6rem;margin:0 0 6px}
+.start ul{padding-left:0;list-style:none;margin:16px 0}
+.start li{padding:6px 0 6px 34px;position:relative}
+.start li span{position:absolute;left:0;top:4px;font-size:1.2rem}
+.start label{font-weight:600;display:block;margin:18px 0 6px}
+.start input{width:100%;font:inherit;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink)}
+.bigscore{font-size:3.2rem;font-weight:700;color:var(--navy);line-height:1;margin:14px 0 4px}
+.cat{margin:16px 0}
+.cat .row{display:flex;justify-content:space-between;font-weight:600;font-size:.95rem}
+.bar{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--teal);border-radius:7px}
+.missed{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.missed button{border:2px solid var(--miss);background:var(--miss-soft);border-radius:10px;padding:6px 12px;font-weight:600;font-size:.9rem}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
+
+@media (max-width:900px){
+  .tabs{display:flex}
+  .wrap{grid-template-columns:1fr;padding:12px 12px 24px}
+  .passage{position:static;max-height:none}
+  body[data-pane="answer"] .passage{display:none}
+  body[data-pane="read"] .qpanel{display:none}
+  .panel{padding:18px}
+  .locks{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-pane="read">
+<header class="top">
+  <img class="logo" src="logo.png" alt="The Literacy Locksmith" onerror="this.remove()">
+  <div class="brand"><h1>Grade 6 ELA PM2 Review</h1><p id="who">Florida FAST practice test</p></div>
+  <div class="locks" id="locks" aria-label="Passages unlocked"></div>
+  <div class="keys" title="Keys earned"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M11.5 12H22M18 12v4M21 12v3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span id="keycount">0</span></div>
+</header>
+<div class="tabs" id="tabs"><button data-pane="read">📖 Read the passage</button><button data-pane="answer">✏️ Answer questions</button></div>
+<main id="app"></main>
+<canvas id="confetti"></canvas>
+<script>
+/* ===== Passages and questions ===== */
+const PASSAGES = [
+{
+ title:"The Lantern in the Window", genre:"Literary text: short story", numbered:true,
+ html:`<p class="n">The wind off the bay smelled like salt and rain as I carried the paper lantern down to the dock. Every October, the families of Cedar Point hang lanterns on their boats for the Harbor Glow, and every October since I was five, Grandpa Teo had lit ours.</p>
+<p class="n">This year, his boat was sold, and his hands shook too much to hold a match.</p>
+<p class="n">I set the lantern on the dock post and stared at it. It looked lopsided. The tissue paper puckered where I had glued it twice, and one bamboo rib bent inward like a broken finger.</p>
+<p class="n">I remembered the first lantern I ever helped with. I was six, sitting on an upturned bucket in Grandpa’s garage while rain drummed on the tin roof. He slid a stick of bamboo across the workbench toward me.</p>
+<p class="n">“Bend it slowly,” he said. “Bamboo will listen if you are patient. If you rush, it snaps.”</p>
+<p class="n">I rushed. It snapped. I waited for him to frown, but he only laughed, a deep rumble like a boat engine starting. “Good,” he said. “Now you know what too fast feels like.” He handed me another stick.</p>
+<p class="n">Back on the dock, the other lanterns began to glow, one after another, a string of small moons along the water. Mine sat dark.</p>
+<p class="n">“It’s crooked,” said a voice behind me. Grandpa had walked down from the house, leaning on his cane.</p>
+<p class="n">“I know,” I said, my face hot. “I rushed the last rib.”</p>
+<p class="n">He studied it for a long moment. Then he pulled a box of matches from his pocket and held it out to me. He wasn’t going to light it himself. He was giving the matches to me.</p>
+<p class="n">“A crooked lantern still carries light,” he said.</p>
+<p class="n">My fingers were cold, and the first match sputtered out. The second one caught. I touched it to the wick, and the lantern bloomed gold, its bent rib throwing a strange, lovely shadow across the water.</p>
+<p class="n">Grandpa put his hand on my shoulder. Neither of us said anything. We didn’t need to.</p>`,
+ questions:[
+  {std:"ELA.6.R.1.1", type:"mc", q:"Why does the author include paragraphs 4–6, when the narrator remembers being six years old?",
+   c:["To explain why Grandpa Teo had to sell his boat","To show where the narrator learned that mistakes are part of learning, which helps explain the ending","To describe how the Harbor Glow festival first began","To show that the narrator has always disliked making lanterns"], a:1,
+   e:"This flashback shows Grandpa teaching patience and laughing at a mistake. That memory helps us understand why he accepts the crooked lantern at the end."},
+  {std:"ELA.6.R.1.1", type:"mc", q:"How does Grandpa’s choice to hand the matches to the narrator affect the plot?",
+   c:["It causes the narrator to give up and go home","It leads Grandpa to rebuild the lantern himself","It lets the narrator take over the family tradition by lighting the lantern","It starts an argument between the narrator and Grandpa"], a:2,
+   e:"Grandpa can no longer light the lantern, so giving the matches to the narrator passes the tradition on to her."},
+  {std:"ELA.6.R.1.2", type:"ab",
+   q:"Part A: Which statement best describes a theme of the story?",
+   c:["Traditions can continue when they are passed on, even if things are not perfect","It is important to win every contest you enter","Older people should not have to do hard work","Building lanterns is too difficult for children"], a:0,
+   b:{q:"Part B: Which sentence from the story best supports the answer to Part A?",
+      c:["“The wind off the bay smelled like salt and rain as I carried the paper lantern down to the dock.”","“Mine sat dark.”","“A crooked lantern still carries light,” he said.","“My fingers were cold, and the first match sputtered out.”"], a:2},
+   e:"Grandpa’s words show that an imperfect lantern still does its job. The tradition goes on with the narrator."},
+  {std:"ELA.6.R.3.1", type:"mc", q:"In paragraph 7, the author describes the lanterns as “a string of small moons along the water.” What does this metaphor help the reader picture?",
+   c:["Round, glowing lights lined up across the dark water","The moon rising over the bay","Boats moving quickly across the harbor","Clouds covering the night sky"], a:0,
+   e:"The metaphor compares the lit lanterns to small moons: round, bright, and in a row on the water."},
+  {std:"ELA.6.R.1.3", type:"ms", pick:2, q:"Which TWO details best show that the narrator feels unsure about her lantern?",
+   c:["“I set the lantern on the dock post and stared at it. It looked lopsided.”","“Every October, the families of Cedar Point hang lanterns on their boats for the Harbor Glow.”","“I know,” I said, my face hot. “I rushed the last rib.”","“The second one caught.”","“Grandpa put his hand on my shoulder.”"], a:[0,2],
+   e:"Staring at a lopsided lantern and feeling her face get hot both show the narrator is embarrassed and unsure."},
+  {std:"ELA.6.V.1.3", type:"mc", q:"Read the sentence from paragraph 3: “The tissue paper puckered where I had glued it twice.” What does puckered most likely mean?",
+   c:["Tore into small pieces","Wrinkled and bunched up","Became bright and shiny","Stuck together perfectly"], a:1,
+   e:"Paper that was glued twice on a lopsided lantern would be wrinkled and bunched, not smooth."}
+ ]
+},
+{
+ title:"Low Tide", genre:"Poem", numbered:false, poem:true,
+ html:`<div class="poem"><p>At low tide the bay pulls back its blanket,<br>and the mudflat lies bare and breathing,<br>freckled with snail shells,<br>stitched with the footprints of herons.</p>
+<p>Nothing here is hurrying.<br>The crab waits in its doorway of sand.<br>The oyster keeps its secret shut.<br>The sun moves slow as honey across the water.</p>
+<p>I came here running from a loud, full day,<br>the bell, the bus, the questions with no answers,<br>but the bay does not ask me anything.<br>It only shows me how to wait.</p>
+<p>Soon the tide will turn,<br>and the water will climb back in like a tired dog<br>curling up in its favorite spot.<br>And I will carry this stillness home,<br>a smooth stone in my pocket.</p></div>`,
+ questions:[
+  {std:"ELA.6.R.1.4", type:"mc", q:"The poem is written in free verse, with no rhyme scheme and lines of different lengths. How does this form support the poem?",
+   c:["It makes the poem sound like a fast, exciting song","It creates a calm, natural flow that matches the slow movement of the tide","It shows that the speaker is angry about the busy day","It makes each stanza tell a different, unrelated story"], a:1,
+   e:"Free verse sounds like natural speech. Its loose, unhurried rhythm matches the quiet, slow-moving bay."},
+  {std:"ELA.6.R.3.1", type:"mc", q:"In line 1, the poet writes that “the bay pulls back its blanket.” What type of figurative language is this, and what does it show?",
+   c:["Hyperbole; it shows the bay is the largest in the world","Simile; it compares the bay to a bed","Personification; it shows the water moving away and uncovering the mudflat","Alliteration; it repeats the b sound to sound like waves"], a:2,
+   e:"The bay is given a human action, pulling back a blanket. That is personification, and it shows the water going out and uncovering the mud."},
+  {std:"ELA.6.R.3.1", type:"mc", q:"In stanza 4, the water returns “like a tired dog / curling up in its favorite spot.” What does this simile suggest?",
+   c:["The water will come back gently and comfortably","The water will be dangerous and wild","The tide will never come back","Dogs often swim in the bay at low tide"], a:0,
+   e:"A tired dog curling up is slow and comfortable, so the tide returns gently, not roughly."},
+  {std:"ELA.6.R.1.2", type:"mc", q:"Which statement best expresses the theme of the poem?",
+   c:["Animals at the beach need people to protect them","School is more important than spending time outside","Nature can teach people to slow down and find calm","The ocean is too dangerous to visit alone"], a:2,
+   e:"The speaker arrives stressed and leaves calm after learning from the bay “how to wait.”"},
+  {std:"ELA.6.R.3.2", type:"mc", q:"Which choice best paraphrases stanza 3?",
+   c:["I ran to the bay because I was late for the bus","I arrived stressed from a busy day, but the quiet bay asked nothing of me and showed me how to be patient","The bay asked me many questions I could not answer","I left school early because the bell was too loud"], a:1,
+   e:"A good paraphrase keeps the meaning in new words: a busy, stressful day, then a quiet bay that teaches patience."},
+  {std:"ELA.6.R.1.3", type:"ab",
+   q:"Part A: How does the speaker’s perspective change from the beginning of stanza 3 to the end of the poem?",
+   c:["The speaker goes from calm to worried","The speaker goes from rushed and stressed to peaceful","The speaker goes from bored to excited","The speaker goes from happy to sad"], a:1,
+   b:{q:"Part B: Which line best supports the answer to Part A?",
+      c:["“freckled with snail shells,”","“The crab waits in its doorway of sand.”","“Soon the tide will turn,”","“And I will carry this stillness home,”"], a:3},
+   e:"The speaker arrives “running from a loud, full day” and ends by carrying “stillness” home, a calm feeling."}
+ ]
+},
+{
+ title:"Florida’s Coastal Guardians: The Mangroves", genre:"Informational text", numbered:true,
+ html:`<p class="n">Along Florida’s southern coast, trees grow where most trees could never survive: right in salty water. These are mangroves, and they do far more for Florida than most people realize.</p>
+<h3>Built for Salt</h3>
+<p class="n">Most plants would wilt and die if their roots sat in seawater. Mangroves, however, have adapted. Red mangroves filter out much of the salt at their roots. Black mangroves push extra salt out through their leaves, where it forms tiny white crystals. Some mangroves also grow special roots called pneumatophores that poke up from the mud like snorkels, allowing the tree to take in air even when the ground is soaked.</p>
+<h3>A Nursery Under the Water</h3>
+<p class="n">The tangled roots of red mangroves create a sheltered underwater maze. Young fish, shrimp, and crabs hide among the roots, safe from larger predators. Scientists estimate that most of the fish caught for sport and food in South Florida spend part of their lives in mangroves. Without these “nurseries,” many fish populations would decline.</p>
+<h3>A Wall Against Storms</h3>
+<p class="n">Mangroves also protect people. When a hurricane pushes ocean water toward the shore, the dense roots and branches slow down the waves and reduce flooding. Their roots also hold soil in place, preventing erosion, the slow wearing away of the shoreline. As a result, communities with healthy mangrove forests often suffer less damage than those without them.</p>
+<h3>Under Threat</h3>
+<p class="n">Despite their value, mangroves have been cleared to make room for houses, hotels, and marinas. Florida has lost many acres of mangroves over the past century. Today, state law protects mangroves, and in many areas it is illegal to trim or remove them without a permit. Volunteers also plant young mangroves to help restore damaged shorelines.</p>
+<p class="n">Mangroves may look like a messy tangle of branches, but they are hard workers. They feed the ocean, shield the coast, and hold the land together. Protecting them means protecting Florida itself.</p>`,
+ questions:[
+  {std:"ELA.6.R.2.2", type:"mc", q:"Which statement best describes the central idea of the article?",
+   c:["Mangroves are messy trees that are hard to trim","Mangroves are specially adapted trees that give Florida important benefits and need protection","Hurricanes cause more damage in Florida than in any other state","Young fish should be kept in nurseries until they are grown"], a:1,
+   e:"Every section supports one big idea: mangroves are adapted, helpful, and worth protecting."},
+  {std:"ELA.6.R.2.1", type:"mc", q:"Which text structure does the author use in the section “A Wall Against Storms”?",
+   c:["Chronological order","Compare and contrast","Cause and effect","Problem and solution"], a:2,
+   e:"The section explains what mangroves do (cause) and what happens as a result (less flooding, less erosion, less damage). The phrase “As a result” is a clue."},
+  {std:"ELA.6.R.2.1", type:"mc", q:"How do the headings help the reader understand the article?",
+   c:["They tell the reader which sections are the most exciting","They organize the information into separate topics about mangroves","They list the sources the author used","They show the order in which mangroves grow"], a:1,
+   e:"Each heading names one topic: how mangroves survive salt, how they shelter animals, how they protect people, and how they are threatened."},
+  {std:"ELA.6.V.1.2", type:"mc", q:"The Greek root pneum means “air” or “breath.” Based on this root and paragraph 2, what are pneumatophores?",
+   c:["Roots that help the tree take in air","Leaves that store salt crystals","Branches that protect fish","Seeds that float in the water"], a:0,
+   e:"The root pneum (air) plus the context “take in air” tells us these roots help the tree breathe."},
+  {std:"ELA.6.V.1.3", type:"mc", q:"In paragraph 4, which phrase best helps the reader understand the meaning of erosion?",
+   c:["“slow down the waves”","“reduce flooding”","“the slow wearing away of the shoreline”","“suffer less damage”"], a:2,
+   e:"The author defines the word right after it: erosion is the slow wearing away of the shoreline."},
+  {std:"ELA.6.R.3.2", type:"ms", pick:2, q:"Which TWO statements should be included in an objective summary of the article?",
+   c:["Mangroves look messy and are not very pretty","Mangrove roots give young sea animals a safe place to grow","Everyone should volunteer to plant mangroves every weekend","Mangroves help protect coastal communities from storm damage","Black mangroves are the most interesting kind of mangrove"], a:[1,3],
+   e:"An objective summary includes key ideas from the text, without opinions. Shelter for young animals and storm protection are key ideas."},
+  {std:"ELA.6.R.2.3", type:"ab",
+   q:"Part A: What is the author’s perspective on mangroves?",
+   c:["Mangroves are valuable and worth protecting","Mangroves should be removed to build more homes","Mangroves are less important than other trees","Mangroves are too dangerous to live near"], a:0,
+   b:{q:"Part B: Which sentence from the article best supports the answer to Part A?",
+      c:["“Red mangroves filter out much of the salt at their roots.”","“Young fish, shrimp, and crabs hide among the roots, safe from larger predators.”","“Florida has lost many acres of mangroves over the past century.”","“Protecting them means protecting Florida itself.”"], a:3},
+   e:"The final sentence states the author’s view directly: protecting mangroves protects Florida."}
+ ]
+},
+{
+ title:"Let Students Sleep: Why Middle Schools Should Start Later", genre:"Argumentative text", numbered:true,
+ html:`<p class="n">Picture a middle school student at 6:15 a.m. Her alarm buzzes, but her body insists it’s still the middle of the night. This isn’t laziness. It’s biology. Middle schools should start no earlier than 8:30 a.m. so students can get the sleep they need to learn and stay healthy.</p>
+<p class="n">First, young teens’ sleep patterns are different from adults’. During the early teen years, the body releases melatonin, the hormone that makes people sleepy, later at night. That means many twelve-year-olds cannot fall asleep before 10:30 or 11:00 p.m., no matter how hard they try. If school starts at 7:30, they are being asked to learn during what is, for their brains, still nighttime.</p>
+<p class="n">Second, tired students struggle. The American Academy of Pediatrics, a group of thousands of children’s doctors, recommends that middle and high schools start at 8:30 a.m. or later. Doctors note that students who don’t get enough sleep have more trouble paying attention, remembering information, and controlling their moods. When some school districts moved start times later, they reported better attendance and fewer students falling asleep in class.</p>
+<p class="n">Third, sleep is a safety issue. Exhausted students are more likely to get hurt playing sports, and they are more likely to feel anxious or sad. As a parent, I have watched my own son drag himself to the bus stop, too tired to eat breakfast. No child should start the day like that.</p>
+<p class="n">Some people argue that later start times would cause problems with bus schedules and after-school sports. These concerns are real, but they can be solved. Districts can stagger bus routes, and practices can shift a little later. Rearranging schedules is a small price to pay for healthier, more successful students.</p>
+<p class="n">In addition, my town just built a beautiful new library downtown, and students can visit it after school.</p>
+<p class="n">It’s time for schools to stop fighting against students’ biology. Let them sleep.</p>`,
+ questions:[
+  {std:"ELA.6.R.2.4", type:"mc", q:"What is the author’s claim?",
+   c:["Students should go to bed earlier","Middle schools should start no earlier than 8:30 a.m.","Bus schedules are too complicated to change","Students should stop playing sports"], a:1,
+   e:"The claim is stated at the end of paragraph 1: middle schools should start no earlier than 8:30 a.m."},
+  {std:"ELA.6.R.2.4", type:"mc", q:"Which paragraph contains information that does NOT support the author’s claim?",
+   c:["Paragraph 2","Paragraph 3","Paragraph 5","Paragraph 6"], a:3,
+   e:"A new library downtown has nothing to do with school start times or sleep. That is irrelevant evidence."},
+  {std:"ELA.6.R.2.4", type:"mc", q:"How does the author respond to the counterclaim in paragraph 5?",
+   c:["By ignoring it and changing the subject","By agreeing that schools should not change their schedules","By admitting the concerns are real and then explaining how they can be solved","By saying that people who disagree do not care about students"], a:2,
+   e:"The author says “These concerns are real, but they can be solved,” then gives solutions like staggering bus routes."},
+  {std:"ELA.6.R.3.4", type:"mc", q:"In paragraph 4, the author writes about watching her son “drag himself to the bus stop, too tired to eat breakfast.” Which rhetorical appeal does this mainly use?",
+   c:["Ethos, because it lists the author’s job title","Pathos, because it makes readers feel sympathy for a tired child","Logos, because it gives statistics","None, because it is only a description"], a:1,
+   e:"A personal story about a struggling child is meant to stir readers’ feelings. That is pathos."},
+  {std:"ELA.6.R.2.4", type:"mc", q:"How does the evidence in paragraph 3 support the author’s claim?",
+   c:["It shows that lack of sleep hurts learning, so a later start could help students do better","It shows that doctors dislike early mornings","It proves that every student falls asleep in class","It explains how to change bus routes"], a:0,
+   e:"Doctors’ advice and results from districts that changed times show that more sleep helps students learn."},
+  {std:"ELA.6.R.2.3", type:"mc", q:"Why does the author most likely begin the article by describing a student whose alarm buzzes at 6:15 a.m.?",
+   c:["To tell a funny story about the author’s childhood","To explain how alarm clocks work","To hook readers by helping them picture the problem","To prove that students are lazy"], a:2,
+   e:"Opening with a scene readers can imagine grabs their attention and sets up the problem before the claim."}
+ ]
+},
+{
+ title:"Paired Passages: Hurricane Night", genre:"Passage A is a narrative. Passage B is informational.", numbered:false,
+ html:`<h3>Passage A: The Night the Wind Talked</h3>
+<p>The power went out at 9:14 p.m. I know because I was watching the microwave clock when the numbers blinked and disappeared. Then the only light came from Dad’s flashlight and the flickering candle Mom set on the kitchen table.</p>
+<p>Outside, the wind didn’t howl like it does in movies. It moaned, low and steady, then shrieked through the gap under the back door. Every few minutes, something thumped against the shutters: a branch, maybe, or a neighbor’s trash can lid.</p>
+<p>My little brother, Eli, curled against me in the hallway, where Dad said the walls were strongest. “Is the house going to blow away?” he whispered.</p>
+<p>“No,” I said, even though I wasn’t sure. I pulled the deck of cards out of our storm bin, and we played Go Fish by flashlight until his eyes closed.</p>
+<p>In the morning, our yard was a tangle of palm fronds, and the fence lay flat like a fallen domino. But the house stood. We stood. And I learned that being brave sometimes means acting brave until you feel it.</p>
+<div class="pair"><h3>Passage B: Ready Before the Storm</h3>
+<p>Hurricane season in Florida runs from June 1 to November 30. Because storms can strengthen quickly, emergency managers urge families to prepare before a storm is ever named.</p>
+<p>A basic disaster kit should include water for each person for several days, nonperishable food, flashlights, extra batteries, a first-aid kit, and important papers sealed in waterproof bags. Experts also recommend packing items that help children cope, such as books, games, or a favorite toy, since stress and boredom can make a long power outage harder.</p>
+<p>During the storm, families should stay indoors and away from windows. The safest place is often an inside room or hallway on the lowest floor that is not at risk of flooding. After the storm, people should stay away from downed power lines and standing water, which may carry electricity.</p>
+<p>Preparing cannot stop a hurricane, but it can turn a frightening night into one a family is ready to face.</p></div>`,
+ questions:[
+  {std:"ELA.6.R.3.3", type:"mc", q:"How is the way Passage A presents hurricanes different from the way Passage B presents them?",
+   c:["Passage A gives safety rules, while Passage B tells a personal story","Passage A shows one family’s feelings during a storm, while Passage B gives facts and steps for staying safe","Both passages tell stories about the same family","Passage A is about hurricane season, while Passage B is about one specific storm"], a:1,
+   e:"Passage A is a story told through a narrator’s experience. Passage B informs readers with facts and directions."},
+  {std:"ELA.6.R.3.3", type:"ms", pick:2, q:"Which TWO details from Passage A show the family following advice from Passage B?",
+   c:["The narrator watches the microwave clock","The family shelters in the hallway, where the walls are strongest","The wind moans and shrieks under the door","The narrator takes cards out of the storm bin to keep Eli calm","The fence lies flat in the morning"], a:[1,3],
+   e:"Passage B says to shelter in an inside hallway and pack games to help children cope. The family does both."},
+  {std:"ELA.6.R.2.3", type:"mc", q:"What is the author’s main purpose in Passage B?",
+   c:["To entertain readers with a scary story","To persuade readers to move away from Florida","To inform readers about how to prepare for and stay safe during a hurricane","To compare hurricanes to other kinds of storms"], a:2,
+   e:"Passage B gives facts and steps: what to pack, where to shelter, and what to avoid. Its purpose is to inform."},
+  {std:"ELA.6.R.1.2", type:"mc", q:"Which statement best expresses a theme of Passage A?",
+   c:["Courage can mean acting brave even when you feel afraid","Storms are exciting to watch","Little brothers are always scared","It is best to stay up late during a storm"], a:0,
+   e:"The narrator says “No” even while unsure, and later learns that being brave can mean acting brave until you feel it."},
+  {std:"ELA.6.V.1.2", type:"mc", q:"Passage B mentions nonperishable food. The prefix non- means “not,” and perish means “to spoil.” What is nonperishable food?",
+   c:["Food that must be kept frozen","Food that will not spoil quickly","Food that is cooked over a fire","Food that spoils in one day"], a:1,
+   e:"Non- (not) + perish (spoil) + -able (can be) = food that cannot spoil easily, like canned goods."}
+ ]
+},
+{
+ title:"The Science Fair Swap", genre:"Literary text: short story", numbered:true,
+ html:`<p class="n">Jaylen and Rosa had been assigned as science fair partners, and after two weeks, they agreed on exactly one thing: they did not agree on anything.</p>
+<p class="n">“We should test which paper towel brand absorbs the most water,” Rosa said, tapping her notebook. “It’s simple. We’ll finish early, and we’ll get it right.”</p>
+<p class="n">Jaylen groaned. “Simple is boring. Let’s build a solar oven and cook s’mores. The judges will remember us.”</p>
+<p class="n">“The judges will remember us when it doesn’t work,” Rosa said.</p>
+<p class="n">For three days they barely spoke. Jaylen sketched oven designs on the back of his math homework. Rosa quietly bought three brands of paper towels.</p>
+<p class="n">On Thursday, Ms. Ortiz stopped by their table. “How’s the plan coming?”</p>
+<p class="n">“We don’t have one,” Jaylen admitted. Rosa stared at the floor.</p>
+<p class="n">Ms. Ortiz pulled up a chair. “What does each of you care about most?”</p>
+<p class="n">Rosa thought for a second. “Doing it carefully. Getting real data.”</p>
+<p class="n">“Making something people want to see,” Jaylen said.</p>
+<p class="n">“Then maybe,” Ms. Ortiz said, “you don’t need to pick one person’s idea. You need a project that does both.”</p>
+<p class="n">That night, Jaylen texted Rosa a photo: three small cardboard ovens, each lined with a different material: foil, black paper, and plastic wrap. <em>Test which lining makes the oven hottest? You run the measurements. I’ll build.</em></p>
+<p class="n">Rosa looked at the photo for a long time. Then she typed back: <em>Only if we record the temperature every five minutes. Exactly every five.</em></p>
+<p class="n">Jaylen grinned at his phone. <em>Deal.</em></p>
+<p class="n">At the fair, their table had the longest line. Their data chart was the neatest in the gym. And when the s’mores melted perfectly in the foil-lined oven, Rosa was the first one to cheer.</p>`,
+ questions:[
+  {std:"ELA.6.R.1.1", type:"mc", q:"How does the conflict between Jaylen and Rosa affect the plot?",
+   c:["It causes them to quit the science fair","Their disagreement stalls the project until their teacher helps them combine their ideas","It makes Ms. Ortiz choose the project for them","It causes Rosa to switch partners"], a:1,
+   e:"They barely speak for three days and have no plan. Ms. Ortiz’s question helps them find a project that uses both ideas."},
+  {std:"ELA.6.R.1.3", type:"mc", q:"How are Rosa’s and Jaylen’s perspectives on the project different?",
+   c:["Rosa cares about careful, accurate data, while Jaylen cares about making something exciting","Rosa wants to cook food, while Jaylen wants to test paper towels","Rosa wants to win, while Jaylen does not care about the fair","Rosa wants to work alone, while Jaylen wants a big group"], a:0,
+   e:"Rosa says she wants to do it carefully and get real data. Jaylen wants something people want to see."},
+  {std:"ELA.6.R.1.2", type:"ab",
+   q:"Part A: Which statement best expresses a theme of the story?",
+   c:["It is better to work alone than with a partner","Combining different strengths can lead to a better result","Teachers should always choose students’ projects","Simple projects are always the best choice"], a:1,
+   b:{q:"Part B: Which sentence from the story best supports the answer to Part A?",
+      c:["“Jaylen sketched oven designs on the back of his math homework.”","“How’s the plan coming?”","“You don’t need to pick one person’s idea. You need a project that does both.”","“Jaylen grinned at his phone.”"], a:2},
+   e:"Ms. Ortiz suggests combining ideas, and the combined project becomes the most popular table at the fair."},
+  {std:"ELA.6.R.1.1", type:"mc", q:"In the last paragraph, “Rosa was the first one to cheer.” What does this detail show about how Rosa has changed?",
+   c:["She is now excited about the creative part of the project, not only the data","She is upset that the oven worked","She still thinks Jaylen’s idea is boring","She wants to start a new project right away"], a:0,
+   e:"Early on, Rosa doubted the oven idea. Cheering first shows she now enjoys the exciting part Jaylen cared about."}
+ ]
+}
+];
+</script>
+<script>
+/* ===== Setup ===== */
+const STORE = "rees-pm2-review-g6-v1";
+const LETTERS = "ABCDE";
+const Q = [];
+PASSAGES.forEach((p, pi) => p.questions.forEach(q => { q.pi = pi; q.n = Q.length + 1; Q.push(q); }));
+const TOTAL = Q.length;
+const CATS = [
+  {name:"Reading prose and poetry", test:s => /\.R\.1\./.test(s)},
+  {name:"Reading informational text", test:s => /\.R\.2\./.test(s)},
+  {name:"Reading across genres and vocabulary", test:s => /\.R\.3\.|\.V\./.test(s)}
+];
+
+if (new URLSearchParams(location.search).has("reset")) { try { localStorage.removeItem(STORE); } catch(e){} history.replaceState(null, "", location.pathname); }
+
+let S = { name:"", started:false, view:"test", cur:0, ans:{} };
+try { const raw = localStorage.getItem(STORE); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch(e) {}
+function save(){ try { localStorage.setItem(STORE, JSON.stringify(S)); } catch(e) {} }
+
+const app = document.getElementById("app");
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+const rec = q => S.ans[q.n] || (S.ans[q.n] = { a: q.type === "ms" ? [] : null, b: null, done:false, ok:false });
+const doneCount = () => Q.filter(q => S.ans[q.n] && S.ans[q.n].done).length;
+const okCount = () => Q.filter(q => S.ans[q.n] && S.ans[q.n].ok).length;
+
+/* ===== Read-aloud (Google US English preferred) ===== */
+let voice = null;
+function pickVoice(){
+  if (!("speechSynthesis" in window)) return;
+  const vs = speechSynthesis.getVoices();
+  voice = vs.find(v => v.name === "Google US English")
+       || vs.find(v => v.lang === "en-US" && /samantha|aria|jenny|female/i.test(v.name))
+       || vs.find(v => v.lang === "en-US") || null;
+}
+if ("speechSynthesis" in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function stopSpeech(){ if ("speechSynthesis" in window) speechSynthesis.cancel(); document.querySelectorAll(".listen.speaking").forEach(b => b.classList.remove("speaking")); }
+function speak(text, btn){
+  if (!("speechSynthesis" in window)) return;
+  const wasOn = btn.classList.contains("speaking");
+  stopSpeech();
+  if (wasOn) return;
+  const chunks = text.replace(/\s+/g, " ").match(/[^.!?]+[.!?”"’]*\s*/g) || [text];
+  btn.classList.add("speaking");
+  chunks.forEach((c, i) => {
+    const u = new SpeechSynthesisUtterance(c.trim());
+    if (voice) u.voice = voice;
+    u.lang = "en-US"; u.rate = 0.95;
+    if (i === chunks.length - 1) u.onend = () => btn.classList.remove("speaking");
+    speechSynthesis.speak(u);
+  });
+}
+const SPEAKER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+
+/* ===== Header ===== */
+function lockSVG(open, i){
+  return `<svg class="lock${open ? " open" : ""}" viewBox="0 0 60 70" role="img" aria-label="Passage ${i+1} ${open ? "unlocked" : "locked"}"><path class="shackle" d="M18 32V20a12 12 0 0 1 24 0v12"/><rect class="body" x="8" y="30" width="44" height="36" rx="8"/><circle class="hole" cx="30" cy="45" r="5"/><rect class="hole" x="27.5" y="47" width="5" height="10" rx="2"/></svg>`;
+}
+function renderHeader(){
+  document.getElementById("locks").innerHTML = PASSAGES.map((p, i) => lockSVG(p.questions.every(q => S.ans[q.n] && S.ans[q.n].done), i)).join("");
+  document.getElementById("keycount").textContent = okCount();
+  document.getElementById("who").textContent = S.name ? `${S.name} · ${doneCount()} of ${TOTAL} answered` : "Florida FAST practice test";
+  document.getElementById("tabs").style.visibility = (S.started && S.view === "test") ? "visible" : "hidden";
+}
+
+/* ===== Start screen ===== */
+function renderStart(){
+  app.innerHTML = `<section class="center"><div class="panel start">
+    <h2>Unlock the PM2 vault</h2>
+    <p>This practice test has ${TOTAL} questions and ${PASSAGES.length} passages, just like the reading on FAST. Each passage is a lock. Answer all of its questions to open it.</p>
+    <ul>
+      <li><span>📖</span>Read the passage first. Tap <b>Listen</b> if you want it read aloud.</li>
+      <li><span>👆</span>Tap your answer, then tap <b>Check my answer</b>. You get one try, so think it through.</li>
+      <li><span>🔑</span>Every correct answer earns a key.</li>
+      <li><span>💾</span>Your work saves on this iPad. You can leave and come back.</li>
+      <li><span>📱</span>On an iPad held tall, use the <b>Read</b> and <b>Answer</b> buttons to switch.</li>
+    </ul>
+    <label for="nm">Type your first name</label>
+    <input id="nm" autocomplete="off" maxlength="30" value="${esc(S.name)}">
+    <div class="actions"><button class="btn gold" id="go" disabled>Start the review</button></div>
+  </div></section>`;
+  const nm = document.getElementById("nm"), go = document.getElementById("go");
+  const upd = () => go.disabled = !nm.value.trim();
+  nm.addEventListener("input", upd); upd();
+  go.onclick = () => { S.name = nm.value.trim(); S.started = true; S.view = "test"; save(); render(); };
+}
+
+/* ===== Test screen ===== */
+function choiceBtns(list, sel, answer, done, multi, part){
+  return `<div class="choices">` + list.map((t, i) => {
+    const picked = multi ? sel.includes(i) : sel === i;
+    const isAns = multi ? answer.includes(i) : answer === i;
+    let cls = "choice" + (multi ? " ms" : "");
+    if (done && isAns) cls += " right";
+    else if (done && picked) cls += " wrong";
+    return `<button class="${cls}" data-part="${part}" data-i="${i}" aria-pressed="${picked}" ${done ? "disabled" : ""}><span class="let">${LETTERS[i]}</span><span>${esc(t)}</span></button>`;
+  }).join("") + `</div>`;
+}
+function complete(q, r){
+  if (q.type === "ms") return r.a.length === q.pick;
+  if (q.type === "ab") return r.a !== null && r.b !== null;
+  return r.a !== null;
+}
+function questionSpeech(q){
+  let t = `Question ${q.n}. ${q.q} `;
+  if (q.type === "ms") t += "Choose two answers. ";
+  q.c.forEach((c, i) => t += `${LETTERS[i]}. ${c}. `);
+  if (q.type === "ab") { t += `${q.b.q} `; q.b.c.forEach((c, i) => t += `${LETTERS[i]}. ${c}. `); }
+  return t;
+}
+function renderTest(){
+  const q = Q[S.cur], p = PASSAGES[q.pi], r = rec(q);
+  const done = r.done;
+  let qa = `<p class="prompt">${esc(q.q)}</p>`;
+  if (q.type === "ms") qa += `<p class="howto">Choose TWO answers.</p>`;
+  qa += choiceBtns(q.c, r.a, q.a, done, q.type === "ms", "a");
+  if (q.type === "ab") qa += `<p class="part">Part B</p><p class="prompt">${esc(q.b.q.replace(/^Part B:\s*/, ""))}</p>` + choiceBtns(q.b.c, r.b, q.b.a, done, false, "b");
+  if (q.type === "ab") qa = `<p class="part">Part A</p>` + qa.replace(esc(q.q), esc(q.q.replace(/^Part A:\s*/, "")));
+
+  const allDone = doneCount() === TOTAL;
+  let fb = "";
+  if (done) {
+    fb = `<div class="feedback ${r.ok ? "ok" : "miss"}" role="status"><strong>${r.ok ? "Correct! You earned a key. 🔑" : "Not this time. The correct answer is shown in green."}</strong>${esc(q.e)}</div>`;
+  }
+  const nextBtn = S.cur < TOTAL - 1 ? `<button class="btn" id="next">Next question</button>` : "";
+  const actions = done
+    ? `${nextBtn}${allDone ? `<button class="btn gold" id="finish">See my results</button>` : ""}`
+    : `<button class="btn gold" id="check" ${complete(q, r) ? "" : "disabled"}>Check my answer</button>`;
+
+  const map = Q.map(x => {
+    const rr = S.ans[x.n];
+    let c = "dot";
+    if (rr && rr.done) c += rr.ok ? " ok" : " miss";
+    if (x.n === q.n) c += " cur";
+    return `<button class="${c}" data-go="${x.n - 1}" aria-label="Question ${x.n}">${x.n}</button>`;
+  }).join("");
+
+  const passageChanged = app.dataset.pi !== String(q.pi);
+  const scrollTop = passageChanged ? 0 : (document.querySelector(".passage") || {}).scrollTop || 0;
+
+  app.innerHTML = `<div class="wrap">
+    <section class="panel passage" aria-label="Passage">
+      <h2>${p.title}</h2><p class="genre">${p.genre}</p>
+      <button class="listen" id="lp">${SPEAKER}Listen to the passage</button>
+      <div class="ptext${p.numbered ? " numbered" : ""}" id="ptext" style="margin-top:16px">${p.html}</div>
+    </section>
+    <section class="panel qpanel" aria-label="Question">
+      <div class="qhead"><span class="qnum">Question ${q.n} of ${TOTAL}</span><span class="std">${q.std}</span></div>
+      <button class="listen" id="lq">${SPEAKER}Listen to the question</button>
+      ${qa}
+      <div class="actions">${S.cur > 0 ? `<button class="btn ghost" id="prev">Back</button>` : ""}${actions}</div>
+      ${fb}
+      <div class="map"><p>Question map: green is correct, red is missed. Tap a number to jump.</p>${map}</div>
+    </section></div>`;
+  app.dataset.pi = q.pi;
+  const ps = document.querySelector(".passage"); if (ps) ps.scrollTop = scrollTop;
+
+  document.getElementById("lp").onclick = e => speak(document.getElementById("ptext").innerText, e.currentTarget);
+  document.getElementById("lq").onclick = e => speak(questionSpeech(q), e.currentTarget);
+  app.querySelectorAll(".choice").forEach(b => b.onclick = () => {
+    const i = +b.dataset.i, part = b.dataset.part;
+    if (part === "b") r.b = i;
+    else if (q.type === "ms") {
+      if (r.a.includes(i)) r.a = r.a.filter(x => x !== i);
+      else if (r.a.length < q.pick) r.a = [...r.a, i];
+    } else r.a = i;
+    save(); renderTest();
+  });
+  const chk = document.getElementById("check");
+  if (chk) chk.onclick = () => {
+    if (q.type === "ms") r.ok = [...r.a].sort().join() === [...q.a].sort().join();
+    else if (q.type === "ab") r.ok = r.a === q.a && r.b === q.b.a;
+    else r.ok = r.a === q.a;
+    r.done = true; save(); stopSpeech();
+    if (r.ok) keyPop(chk);
+    renderHeader(); renderTest();
+  };
+  const nx = document.getElementById("next"); if (nx) nx.onclick = () => go(S.cur + 1);
+  const pv = document.getElementById("prev"); if (pv) pv.onclick = () => go(S.cur - 1);
+  const fn = document.getElementById("finish"); if (fn) fn.onclick = () => { S.view = "results"; save(); render(); };
+  app.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(+b.dataset.go));
+}
+function go(i){
+  stopSpeech();
+  const newPassage = Q[i].pi !== Q[S.cur].pi;
+  S.cur = i; save(); renderTest();
+  if (newPassage && window.matchMedia("(max-width:900px)").matches) setPane("read");
+  window.scrollTo({top:0});
+}
+function keyPop(el){
+  const r = el.getBoundingClientRect();
+  const d = document.createElement("div");
+  d.className = "keypop"; d.textContent = "+1 key 🔑";
+  d.style.left = (r.left + r.width / 2) + "px"; d.style.top = (r.top - 10) + "px";
+  document.body.appendChild(d); setTimeout(() => d.remove(), 1200);
+}
+
+/* ===== Results ===== */
+function renderResults(){
+  const score = okCount(), pct = Math.round(score / TOTAL * 100);
+  const msg = pct >= 80 ? "You’re ready to unlock PM2!" : pct >= 60 ? "You’re close. Review the red questions below." : "Keep practicing. Every key you earn counts.";
+  const cats = CATS.map(c => {
+    const qs = Q.filter(q => c.test(q.std)), got = qs.filter(q => S.ans[q.n] && S.ans[q.n].ok).length;
+    return `<div class="cat"><div class="row"><span>${c.name}</span><span>${got} of ${qs.length}</span></div><div class="bar"><i style="width:${Math.round(got / qs.length * 100)}%"></i></div></div>`;
+  }).join("");
+  const missed = Q.filter(q => S.ans[q.n] && !S.ans[q.n].ok);
+  app.innerHTML = `<section class="center"><div class="panel results">
+    <h2>${esc(S.name)}, you opened the vault! 🎉</h2>
+    <p class="bigscore">${score} / ${TOTAL}</p>
+    <p><b>${pct}%</b> · ${msg}</p>
+    <p>Take a screenshot of this page and turn it in on Canvas.</p>
+    ${cats}
+    ${missed.length ? `<h3 style="margin:22px 0 4px">Questions to review</h3><p class="howto" style="margin:0">Tap one to see the correct answer and why.</p><div class="missed">${missed.map(q => `<button data-go="${q.n - 1}">Q${q.n} · ${q.std}</button>`).join("")}</div>` : `<p><b>Perfect score!</b> Every lock is open.</p>`}
+    <div class="actions"><button class="btn ghost" id="back">Look back at my answers</button></div>
+  </div></section>`;
+  app.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { S.view = "test"; S.cur = +b.dataset.go; save(); render(); });
+  document.getElementById("back").onclick = () => { S.view = "test"; save(); render(); };
+  confetti();
+}
+
+/* ===== Confetti ===== */
+function confetti(){
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cv = document.getElementById("confetti"), ctx = cv.getContext("2d");
+  cv.width = innerWidth; cv.height = innerHeight;
+  const cols = ["#E8B23A","#1F2A5C","#13877A","#E2553F","#7B5CD6","#2E9B57","#3AA0E8"];
+  const bits = Array.from({length:180}, () => ({x:Math.random() * cv.width, y:-20 - Math.random() * cv.height * .6, w:6 + Math.random() * 7, h:8 + Math.random() * 10, vx:-2 + Math.random() * 4, vy:2 + Math.random() * 4, r:Math.random() * 6, vr:-.2 + Math.random() * .4, c:cols[Math.floor(Math.random() * cols.length)]}));
+  let t = 0;
+  (function frame(){
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    bits.forEach(b => { b.x += b.vx; b.y += b.vy; b.vy += .05; b.r += b.vr; ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.r); ctx.fillStyle = b.c; ctx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h); ctx.restore(); });
+    if (++t < 260) requestAnimationFrame(frame); else ctx.clearRect(0, 0, cv.width, cv.height);
+  })();
+}
+
+/* ===== Panes for narrow screens ===== */
+function setPane(p){
+  document.body.dataset.pane = p;
+  document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.pane === p));
+  window.scrollTo({top:0});
+}
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { stopSpeech(); setPane(b.dataset.pane); });
+setPane("read");
+
+function render(){
+  stopSpeech(); renderHeader();
+  if (!S.started) return renderStart();
+  if (S.view === "results") return renderResults();
+  renderTest();
+}
+render();
+</script>
+</body>
+</html>
